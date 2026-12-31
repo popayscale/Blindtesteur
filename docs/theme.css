@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;700&display=swap');
+:root{--bg:#2a1459;--panel:#3b2178;--panel2:#2f1a63;--line:#6d4bc0;--text:#fff;--muted:#d6c8ff;--cyan:#4ff0d8;--violet:#ff6bb5;--green:#8dffb0;--sun:#ffd23f}
+body,body.tool{font-family:Fredoka,system-ui,sans-serif;background:linear-gradient(135deg,#2a1459,#5b1f8a 55%,#a12a78) fixed;color:var(--text);margin:0}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:22px;box-shadow:0 5px 0 #0004;padding:14px}
+button{font-family:inherit;border-radius:30px!important;font-weight:500;min-height:36px;transition:transform .12s}
+button:hover{transform:translateY(-2px)}
+.primary{background:var(--sun)!important;color:#2a1459!important;border:0}
+input,select,textarea{font:inherit;border-radius:12px;border:2px solid var(--line);background:#fff;color:#22104d;padding:7px 10px}
+h1,h3{color:var(--sun)}.pill{font-size:12px}
+#chatMessages .chat-line,#chat div{background:#ffffff14;border-radius:10px;padding:5px 9px;margin:4px 0;font-size:14px}
+#question,#solution,#winner{text-align:center}
+.disc{background:linear-gradient(140deg,var(--sun),var(--violet))}
+/* Menu */
+.menu{max-width:900px;min-height:100dvh;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:center;padding:16px}
+.menu h1{grid-column:1/-1;text-align:center;font-size:clamp(30px,6vw,54px);letter-spacing:1px}
+.menu a.panel{text-align:center;padding:22px}.menu a.panel:hover{border-color:var(--sun);transform:rotate(-1deg) scale(1.03);transition:.15s}
+/* Jeux : tout à l'écran, chaque zone défile seule */
+body:has(.cols),body:has(.shell){height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+.bar{flex-wrap:wrap}
+.cols{flex:1;min-height:0;height:auto;display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2fr) minmax(200px,1fr);grid-template-rows:minmax(0,1fr);gap:10px;padding:0 10px 10px}
+.cols>section,.grid>div{min-height:0;min-width:0;overflow:auto}
+.shell{width:100%;max-width:none;flex:1;min-height:0;display:flex;flex-direction:column;padding:8px 10px}
+.shell header{margin:0 0 8px}.shell main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.shell .hero{margin:0;padding:8px 14px;flex-wrap:wrap;gap:8px}
+.shell .grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1.2fr 1fr;grid-template-rows:minmax(0,1fr);gap:10px}
+.grid>div>section{margin:0;min-height:100%}.shell footer{display:none}
+.shell .chat-panel{height:100%;display:flex;flex-direction:column}.shell #chatMessages{flex:1;min-height:0;max-height:none;height:auto;overflow:auto}
+#wizard .box{max-height:94dvh;overflow:auto}
+#media iframe,#media video{height:min(220px,30dvh)}#media img{max-height:34dvh}
+#list{min-height:110px}
+.onglets{display:none}
+/* Mode stream : réglages cachés, affichage agrandi */
+body.stream .cols .setup,body.stream .cols>.reglages{display:none}
+body.stream .cols{grid-template-columns:minmax(0,2.5fr) minmax(220px,1fr)}
+body.stream .hero,body.stream .live-settings{display:none}
+body.stream #question,body.stream #winner,body.stream #solution{font-size:clamp(26px,4vw,48px)}
+@media(max-width:850px){
+ .menu{grid-template-columns:1fr}
+ .onglets{display:flex;gap:6px;padding:6px 8px}.onglets button{flex:1}
+ .cols,.shell .grid,body.stream .cols{grid-template-columns:minmax(0,1fr)}
+ .cols>:not(.actif),.grid>:not(.actif){display:none}
+ .shell .hero p,.shell .eyebrow{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* En-têtes compacts sur téléphone */
+@media(max-width:850px){
+ .bar,.shell header{gap:4px;margin:0 0 4px;padding:4px;flex-direction:row;flex-wrap:wrap}
+ .header-right{display:flex;flex-direction:row!important;flex-wrap:wrap;gap:4px;justify-content:flex-start}
+ .bar h1,.shell h1{font-size:18px;letter-spacing:1px;flex:1}.bar input{width:150px}
+ .bar button,.header-right button,.hero button{min-height:30px!important;padding:4px 9px!important;font-size:11px!important;width:auto!important;flex:none!important}
+ .shell{padding:4px 6px}.shell .hero{padding:6px}.shell .hero h2{font-size:15px}
+ .hero-actions{display:flex!important;flex-wrap:wrap;gap:4px}
+}
+@media(max-width:850px){body .shell header .header-right{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;width:100%!important}}
